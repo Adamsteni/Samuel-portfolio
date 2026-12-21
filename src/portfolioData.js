@@ -12,7 +12,7 @@ export const experiences = [
   {role:'Future goals',place:'Continued development',note:'Strengthen frontend and backend skills, explore emerging technologies and build practical digital products that solve real-world problems.'}
 ];
 
-export const skills = ['HTML','CSS','JavaScript','React','Figma','Python','Solidity','REST APIs','JSON','PostgreSQL','MySQL','Git','Visual Studio Code','Remix IDE','Antigravity'];
+export const skills = ['HTML','CSS','JavaScript','React','Next.js','Flask','Figma','Python','Solidity','REST APIs','JSON','PostgreSQL','MySQL','Git','Visual Studio Code','Remix IDE','Antigravity'];
 
 export const training = [
   ['Responsive Web Design','freeCodeCamp · HTML, CSS, responsive design'],
