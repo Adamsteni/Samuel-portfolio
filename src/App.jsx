@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Gamepad2, BriefcaseBusiness, Trophy, MapPin, ExternalLink, Headphones, Sparkles } from 'lucide-react';
 
@@ -12,36 +12,7 @@ function ProjectCard({project:p,index:i}){
    <div className="project-content"><div className="project-meta"><span>{p.status}</span><span>{String(i+1).padStart(2,'0')}</span></div><h3>{p.name}</h3><h4>{p.type}</h4><p>{p.description}</p>{p.stack&&<div className="stack-label">{p.stack}</div>}{p.url&&<a className="text-link" href={p.url} target="_blank" rel="noreferrer">VISIT PROJECT <ExternalLink size={14}/></a>}</div>
  </motion.article>
 }
-function MusicPlayer(){
- const playerRef=useRef(null);
- const [isMuted,setIsMuted]=useState(true);
- const [ready,setReady]=useState(false);
- useEffect(()=>{
-  const createPlayer=()=>{
-   if(playerRef.current||!window.YT||typeof window.YT.Player!=='function')return;
-   playerRef.current=new window.YT.Player('youtube-music-player',{
-    videoId:'zGO8HN1QQdI',
-    playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,loop:1,mute:1,playlist:'zGO8HN1QQdI',playsinline:1,rel:0},
-    events:{onReady:e=>{e.target.mute();e.target.playVideo();setReady(true);}}
-   });
-  };
-  window.onYouTubeIframeAPIReady=createPlayer;
-  if(window.YT&&typeof window.YT.Player==='function'){createPlayer();return;}
-  document.querySelector('script[data-youtube-iframe-api]')?.remove();
-  const script=document.createElement('script');
-  script.src='https://www.youtube.com/iframe_api';
-  script.dataset.youtubeIframeApi='true';
-  document.head.appendChild(script);
-  return()=>{delete window.onYouTubeIframeAPIReady;};
- },[]);
- const toggleMute=()=>{
-  const player=playerRef.current;
-  if(!player||typeof player.mute!=='function')return;
-  if(isMuted){player.unMute();player.setVolume(80);player.playVideo();}else{player.mute();}
-  setIsMuted(!isMuted);
- };
- return <div className="music-player-controls"><div className="youtube-player-wrap" aria-hidden="true"><div id="youtube-music-player"></div></div><button className="sound-toggle" type="button" onClick={toggleMute} disabled={!ready} aria-label={isMuted?'Unmute music':'Mute music'}>{isMuted?'UNMUTE':'MUTE'} <span aria-hidden="true">{isMuted?'🔇':'🔊'}</span></button></div>;
-}export default function App(){
+export default function App(){
  const [menuOpen,setMenuOpen]=useState(false); const nav=[['About','#about'],['Journey','#journey'],['Projects','#projects'],['Beyond code','#music'],['Skills','#skills'],['Contact','#contact']];
  const goTo=id=>{document.querySelector(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false)};
  return <main>
@@ -64,7 +35,7 @@ function MusicPlayer(){
       <div className="project-grid">{projects.map((p,i)=><ProjectCard key={p.name} project={p} index={i}/>)}</div>
     </div>
   </section>
-  <section className="section-wrap music" id="music"><div className="section-inner music-panel"><div className="music-copy"><Heading tag="04 / BEYOND CODE" title="Life has a soundtrack." subtitle="The creative side of the player."/><p className="body-copy">Technology is one way I express creativity. Music is another. This space is reserved for the sounds, artists and musical interests that inspire me beyond the screen.</p><div className="now-playing"><span className="now-playing-label"><Sparkles size={15}/> NOW PLAYING</span><strong>I SHOT THE SHERIFF</strong><span>BOB MARLEY</span></div></div><div className="record-scene"><div className="record"><div className="record-label"><img className="record-artist" src={`${import.meta.env.BASE_URL}bob-marley.jpg`} alt="Bob Marley" /></div></div><div className="sound-bars">{Array.from({length:12},(_,i)=><i key={i}/>)}</div><div className="music-caption"><Headphones size={16}/> I SHOT THE SHERIFF - BOB MARLEY</div><MusicPlayer/></div></div></section>
+  <section className="section-wrap music" id="music"><div className="section-inner music-panel"><div className="music-copy"><Heading tag="04 / BEYOND CODE" title="Life has a soundtrack." subtitle="The creative side of the player."/><p className="body-copy">Technology is one way I express creativity. Music is another. This space is reserved for the sounds, artists and musical interests that inspire me beyond the screen.</p><div className="now-playing"><span className="now-playing-label"><Sparkles size={15}/> NOW PLAYING</span><strong>I SHOT THE SHERIFF</strong><span>BOB MARLEY</span></div></div><div className="record-scene"><div className="record"><div className="record-label"><img className="record-artist" src={`${import.meta.env.BASE_URL}bob-marley.jpg`} alt="Bob Marley" /></div></div><div className="sound-bars">{Array.from({length:12},(_,i)=><i key={i}/>)}</div><div className="music-caption"><Headphones size={16}/> I SHOT THE SHERIFF - BOB MARLEY</div><a className="download-audio" href={`${import.meta.env.BASE_URL}bob-marley-i-shot-the-sheriff.m4a`} download="Bob-Marley-I-Shot-The-Sheriff.m4a"><Headphones size={15}/> DOWNLOAD AUDIO <ArrowDown size={15}/></a></div></div></section>
   <section className="section-wrap skills" id="skills"><div className="section-inner"><Heading tag="05 / INVENTORY" title="Tools in my backpack." subtitle="Technologies and tools I use, explore and keep learning."/><p className="focus-summary">My focus areas include responsive web interfaces, backend logic and APIs, and database design and querying with MySQL and PostgreSQL.</p><div className="skill-grid">{skills.map((s,i)=><div className="skill-tile pixel-card" key={s}><span className="skill-number">0{i+1}</span><Code2 size={19}/><strong>{s}</strong><span className="skill-status">UNLOCKED</span></div>)}</div></div></section>
   <section className="section-wrap achievements">
     <div className="section-inner achievement-panel pixel-card">
