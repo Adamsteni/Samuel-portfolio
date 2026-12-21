@@ -29,3 +29,4 @@ a:focus-visible,button:focus-visible{outline:3px solid #d95e47;outline-offset:4p
 
 .achievement-panel .achievement-list{align-content:start}
 .achievement-panel .section-heading{margin-bottom:18px}
+.now-playing{display:grid;gap:6px;margin-top:15px;padding:14px 16px;background:#e8eee4;border:2px solid var(--ink);box-shadow:4px 4px #b3c7b5;max-width:360px}.now-playing-label{display:inline-flex;align-items:center;gap:8px;font:8px var(--pixel);color:var(--coral)}.now-playing strong{font:12px var(--pixel);color:var(--ink);line-height:1.5}.now-playing>span:last-child{font:9px var(--pixel);color:var(--green)}
