@@ -2,7 +2,9 @@ export const projects = [
   {name:'Desmond Foundation for Marginalized Women',type:'Non-profit website',description:'An online presence for an NGO supporting marginalized women, sharing its mission, activities and community initiatives.',stack:'HTML · CSS · JavaScript · Figma · Vercel · GitHub · Bootstrap',status:'LIVE',image:'Png1.png',url:'https://the-desmond-foundation.vercel.app/'},
   {name:'Me-Bible',type:'Daily Bible verses',description:'One of my earliest projects, built to share a random Bible verse each day. It reminds me where I started as a developer.',stack:'HTML · CSS · JavaScript · JSON · Vercel · GitHub',status:'LIVE',image:'Png2.png',url:'https://me-bible.vercel.app/'},
   {name:'FUD Portal',type:'Authentication portal',description:'A web authentication system for registration, login and OTP verification, exploring backend development, user management and security.',stack:'Python · Flask · Twilio API · HTML · JavaScript · Jinja2 · PyOTP · JSON',status:'PROJECT',image:'Png3.png',url:'https://flask-project-sigma-five.vercel.app/'},
-  {name:'Kòré',type:'Fashion brand website',description:'A website showcasing the brand’s identity, collections, products and creative direction.',stack:'Figma · HTML · CSS · JavaScript · PostgreSQL · Python',status:'PROJECT',image:'Png4.png'}
+  {name:'Kòré',type:'Fashion brand website',description:'A website showcasing the brand’s identity, collections, products and creative direction.',stack:'Figma · HTML · CSS · JavaScript · PostgreSQL · Python',status:'PROJECT',image:'Png4.png'},
+  {name:'Dayflow',type:'Task management app',description:'A daily planning dashboard for organizing tasks, tracking completion and viewing upcoming or overdue work.',status:'PROJECT',image:'Dayflow.png'},
+  {name:'Trustflow',type:'Escrow dashboard',description:'An escrow dashboard for viewing deals, monitoring transactions and tracking payment activity.',status:'PROJECT',image:'Trustflow.png'}
 ];
 
 export const experiences = [
