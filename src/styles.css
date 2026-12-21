@@ -26,3 +26,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #d95e47;outline-offset:4p
 .achievement-list small{line-height:1.5}
 @media(max-width:680px){.achievement-panel{padding:22px;gap:16px}}
 
+
+.achievement-panel .achievement-list{align-content:start}
+.achievement-panel .section-heading{margin-bottom:18px}

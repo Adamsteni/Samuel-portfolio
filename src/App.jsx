@@ -37,7 +37,21 @@ export default function App(){
   </section>
   <section className="section-wrap music" id="music"><div className="section-inner music-panel"><div className="music-copy"><Heading tag="04 / BEYOND CODE" title="Life has a soundtrack." subtitle="The creative side of the player."/><p className="body-copy">Technology is one way I express creativity. Music is another. This space is reserved for the sounds, artists and musical interests that inspire me beyond the screen.</p><span className="coming-soon"><Sparkles size={15}/> PERSONAL MUSIC PICKS — COMING SOON</span></div><div className="record-scene"><div className="record"><div className="record-label">SIDE A<br/><span>S</span><br/>PLAY</div></div><div className="sound-bars">{Array.from({length:12},(_,i)=><i key={i}/>)}</div><div className="music-caption"><Headphones size={16}/> MUSIC PICKS COMING SOON</div></div></div></section>
   <section className="section-wrap skills" id="skills"><div className="section-inner"><Heading tag="05 / INVENTORY" title="Tools in my backpack." subtitle="Technologies and tools I use, explore and keep learning."/><p className="focus-summary">My focus areas include responsive web interfaces, backend logic and APIs, and database design and querying with MySQL and PostgreSQL.</p><div className="skill-grid">{skills.map((s,i)=><div className="skill-tile pixel-card" key={s}><span className="skill-number">0{i+1}</span><Code2 size={19}/><strong>{s}</strong><span className="skill-status">UNLOCKED</span></div>)}</div></div></section>
-  <section className="section-wrap achievements"><div className="section-inner achievement-panel pixel-card"><div><Heading tag="06 / ACHIEVEMENTS" title="Milestones along the way." subtitle="A few moments and learning milestones worth celebrating."/></div><div className="achievement-list"><h3>Certifications &amp; training</h3>{training.map(([title,detail])=><div key={title}><Sparkles/><span><b>{title}</b><small>{detail}</small></span></div>)}<h3>Awards &amp; recognition</h3>{recognition.map(([title,detail])=><div key={title}><Trophy/><span><b>{title}</b><small>{detail}</small></span></div>)}</div></div></section>
+  <section className="section-wrap achievements">
+    <div className="section-inner achievement-panel pixel-card">
+      <div>
+        <Heading tag="06 / ACHIEVEMENTS" title="Milestones along the way." subtitle="A few moments and learning milestones worth celebrating."/>
+        <div className="achievement-list">
+          <h3>Awards &amp; recognition</h3>
+          {recognition.map(([title,detail])=><div key={title}><Trophy/><span><b>{title}</b><small>{detail}</small></span></div>)}
+        </div>
+      </div>
+      <div className="achievement-list">
+        <h3>Certifications &amp; training</h3>
+        {training.map(([title,detail])=><div key={title}><Sparkles/><span><b>{title}</b><small>{detail}</small></span></div>)}
+      </div>
+    </div>
+  </section>
   <footer className="section-wrap footer" id="contact"><div className="section-inner footer-inner"><span className="eyebrow">FINAL CHECKPOINT</span><h2>Have a good idea?<br/><em>Let's build it.</em></h2><p>I'm always interested in meaningful projects, collaborations and opportunities to learn.</p><a className="play-button" href="mailto:kingteni3000@gmail.com"><Mail size={18}/> EMAIL ME <ArrowUpRight size={17}/></a><div className="social-links"><a href="https://github.com/Adamsteni" target="_blank" rel="noreferrer"><Github/> GitHub</a><a href="https://www.linkedin.com/in/adamolekun-samuel-5877551a2/" target="_blank" rel="noreferrer"><Linkedin/> LinkedIn</a></div><div className="copyright">© {new Date().getFullYear()} SAMUEL ADAMOLEKUN <span>BUILT WITH CURIOSITY & CODE ✦</span></div></div></footer>
  </main>;
 }
