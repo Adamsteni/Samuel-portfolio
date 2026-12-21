@@ -15,29 +15,32 @@ function ProjectCard({project:p,index:i}){
 function MusicPlayer(){
  const playerRef=useRef(null);
  const [isMuted,setIsMuted]=useState(true);
+ const [ready,setReady]=useState(false);
  useEffect(()=>{
   const createPlayer=()=>{
+   if(playerRef.current||!window.YT||typeof window.YT.Player!=='function')return;
    playerRef.current=new window.YT.Player('youtube-music-player',{
+    videoId:'zGO8HN1QQdI',
     playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,loop:1,mute:1,playlist:'zGO8HN1QQdI',playsinline:1,rel:0},
-    events:{onReady:e=>{e.target.mute();e.target.playVideo();}}
+    events:{onReady:e=>{e.target.mute();e.target.playVideo();setReady(true);}}
    });
   };
-  if(window.YT&&window.YT.Player){createPlayer();return;}
-  const existing=document.querySelector('script[data-youtube-iframe-api]');
-  if(existing){existing.addEventListener('load',createPlayer);return;}
+  window.onYouTubeIframeAPIReady=createPlayer;
+  if(window.YT&&typeof window.YT.Player==='function'){createPlayer();return;}
+  document.querySelector('script[data-youtube-iframe-api]')?.remove();
   const script=document.createElement('script');
   script.src='https://www.youtube.com/iframe_api';
   script.dataset.youtubeIframeApi='true';
-  script.addEventListener('load',createPlayer);
   document.head.appendChild(script);
+  return()=>{delete window.onYouTubeIframeAPIReady;};
  },[]);
  const toggleMute=()=>{
   const player=playerRef.current;
   if(!player||typeof player.mute!=='function')return;
-  if(isMuted){player.unMute();player.playVideo();}else{player.mute();}
+  if(isMuted){player.unMute();player.setVolume(80);player.playVideo();}else{player.mute();}
   setIsMuted(!isMuted);
  };
- return <div className="music-player-controls"><div className="youtube-player-wrap" aria-hidden="true"><div id="youtube-music-player"></div></div><button className="sound-toggle" type="button" onClick={toggleMute} aria-label={isMuted?'Unmute music':'Mute music'}>{isMuted?'UNMUTE':'MUTE'} <span aria-hidden="true">{isMuted?'🔇':'🔊'}</span></button></div>;
+ return <div className="music-player-controls"><div className="youtube-player-wrap" aria-hidden="true"><div id="youtube-music-player"></div></div><button className="sound-toggle" type="button" onClick={toggleMute} disabled={!ready} aria-label={isMuted?'Unmute music':'Mute music'}>{isMuted?'UNMUTE':'MUTE'} <span aria-hidden="true">{isMuted?'🔇':'🔊'}</span></button></div>;
 }export default function App(){
  const [menuOpen,setMenuOpen]=useState(false); const nav=[['About','#about'],['Journey','#journey'],['Projects','#projects'],['Beyond code','#music'],['Skills','#skills'],['Contact','#contact']];
  const goTo=id=>{document.querySelector(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false)};
