@@ -32,11 +32,7 @@ export default function App(){
   <section className="section-wrap projects" id="projects">
     <div className="section-inner">
       <Heading tag="03 / PROJECTS" title="Things I've brought to life." subtitle="A few builds, experiments and ideas from the workshop."/>
-      <div className="project-grid">{projects.slice(0,4).map((p,i)=><ProjectCard key={p.name} project={p} index={i}/>)}</div>
-      <div className="recent-projects">
-        <h3>Recent projects</h3>
-        <div className="project-grid">{projects.slice(4).map((p,i)=><ProjectCard key={p.name} project={p} index={i+4}/>)}</div>
-      </div>
+      <div className="project-grid">{projects.map((p,i)=><ProjectCard key={p.name} project={p} index={i}/>)}</div>
     </div>
   </section>
   <section className="section-wrap music" id="music"><div className="section-inner music-panel"><div className="music-copy"><Heading tag="04 / BEYOND CODE" title="Life has a soundtrack." subtitle="The creative side of the player."/><p className="body-copy">Technology is one way I express creativity. Music is another. This space is reserved for the sounds, artists and musical interests that inspire me beyond the screen.</p><span className="coming-soon"><Sparkles size={15}/> PERSONAL MUSIC PICKS — COMING SOON</span></div><div className="record-scene"><div className="record"><div className="record-label">SIDE A<br/><span>S</span><br/>PLAY</div></div><div className="sound-bars">{Array.from({length:12},(_,i)=><i key={i}/>)}</div><div className="music-caption"><Headphones size={16}/> MUSIC PICKS COMING SOON</div></div></div></section>
