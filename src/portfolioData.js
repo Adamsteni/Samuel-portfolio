@@ -17,6 +17,7 @@ export const experiences = [
 export const skills = ['HTML','CSS','JavaScript','React','Next.js','Flask','Figma','Python','Solidity','REST APIs','JSON','PostgreSQL','MySQL','Git','Visual Studio Code','Remix IDE','Antigravity'];
 
 export const training = [
+  ['HNG Tech','AI-assisted triage · Training'],
   ['Responsive Web Design','freeCodeCamp · HTML, CSS, responsive design'],
   ['JavaScript','freeCodeCamp · Programming logic, web development'],
   ['Python Programming','HardyTechHub · Python, programming, development'],
