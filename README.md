@@ -18,8 +18,8 @@ npm run preview
 
 ## Content and artwork
 
-Portfolio content lives in `src/App.jsx` and styles in `src/styles.css`. The original plaza illustration is in `public/plaza.svg`. Regenerate it with `python make-plaza.py` from the project root.
+Portfolio content lives in `src/portfolioData.js` and `src/App.jsx`, with styles in `src/styles.css`. Project previews are in `public/projects`. The original plaza illustration is in `public/plaza.svg`. Regenerate it with `python make-plaza.py` from the project root.
 
 The supplied opening reference is in `public/design-references` for design reference only. The live scene uses the original illustration.
 
-Before publishing, confirm the existing project, experience and achievement descriptions, add an email address, and supply the music reference and personal music picks. The music section remains a placeholder.
+The portfolio content and project previews were adapted from Teniola-Portfolio. The music section remains a placeholder until the visual reference and personal music picks are supplied.
