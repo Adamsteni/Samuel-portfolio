@@ -4,7 +4,7 @@ export const projects = [
   {name:'FUD Portal',type:'Authentication portal',description:'A web authentication system for registration, login and OTP verification, exploring backend development, user management and security.',stack:'Python · Flask · Twilio API · HTML · JavaScript · Jinja2 · PyOTP · JSON',status:'PROJECT',image:'Png3.png',url:'https://flask-project-sigma-five.vercel.app/'},
   {name:'Kòré',type:'Fashion brand website',description:'A website showcasing the brand’s identity, collections, products and creative direction.',stack:'Figma · HTML · CSS · JavaScript · PostgreSQL · Python',status:'PROJECT',image:'Png4.png'},
   {name:'Dayflow',type:'Task management app',description:'A daily planning dashboard for organizing tasks, tracking completion and viewing upcoming or overdue work.',stack:'JavaScript · CSS · TypeScript · HTML · React · Vite · Supabase · PL/pgSQL',status:'PROJECT',image:'Dayflow.png',url:'https://adamsteni.github.io/dayflow-dashboard/'},
-  {name:'Trustflow',type:'Escrow dashboard',description:'An escrow dashboard for viewing deals, monitoring transactions and tracking payment activity.',stack:'TypeScript · CSS · JavaScript · Next.js · React · Tailwind CSS',status:'PROJECT',image:'Trustflow.png'}
+  {name:'Trustflow',type:'Escrow dashboard',description:'An escrow dashboard for viewing deals, monitoring transactions and tracking payment activity.',stack:'TypeScript · CSS · JavaScript · Next.js · React · Tailwind CSS',status:'PROJECT',image:'Trustflow.png',url:'https://adamsteni.github.io/trustflow/'}
 ];
 
 export const experiences = [
