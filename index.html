@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#d8e8dc" />
-    <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#111b17':'#d8e8dc';}catch(e){}</script>
+    <script>try{localStorage.removeItem('theme');var t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#111b17':'#d8e8dc';}catch(e){}</script>
     <meta name="description" content="Samuel Adamolekun - Software Developer, Creator and Problem Solver." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Samuel Adamolekun - Portfolio</title>

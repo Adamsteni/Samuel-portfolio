@@ -41,8 +41,9 @@ function MusicPlayer(){
  return <div className="music-player-controls"><audio ref={audioRef} src={`${import.meta.env.BASE_URL}bob-marley-i-shot-the-sheriff.m4a`} autoPlay loop muted playsInline preload="auto"/><button className="sound-toggle" type="button" onClick={toggleMute} aria-label={isMuted?'Unmute music':'Mute music'}>{isMuted?'UNMUTE':'MUTE'} <span aria-hidden="true">{isMuted?'🔇':'🔊'}</span></button></div>;
 }export default function App(){
  const [menuOpen,setMenuOpen]=useState(false);
- const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{return 'light';}});
- useEffect(()=>{document.documentElement.dataset.theme=theme; document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#111b17':'#d8e8dc'); try{localStorage.setItem('theme',theme);}catch{}},[theme]);
+ const [theme,setTheme]=useState(()=>{try{return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch{return 'light';}});
+ useEffect(()=>{document.documentElement.dataset.theme=theme; document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#111b17':'#d8e8dc');},[theme]);
+ useEffect(()=>{try{const mq=window.matchMedia('(prefers-color-scheme: dark)'); const onChange=e=>setTheme(e.matches?'dark':'light'); mq.addEventListener('change',onChange); return()=>mq.removeEventListener('change',onChange);}catch{return undefined;}},[]);
  const nav=[['About','#about'],['Journey','#journey'],['Projects','#projects'],['Beyond code','#music'],['Skills','#skills'],['Contact','#contact']];
  const goTo=id=>{document.querySelector(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false)};
  return <main>
