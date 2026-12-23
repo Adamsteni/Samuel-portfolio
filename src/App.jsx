@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Gamepad2, BriefcaseBusiness, Trophy, MapPin, ExternalLink, Headphones, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Gamepad2, BriefcaseBusiness, Trophy, MapPin, ExternalLink, Headphones, Sparkles, Moon, Sun } from 'lucide-react';
 
 import { projects, experiences, skills, training, recognition } from './portfolioData';
 
@@ -40,10 +40,13 @@ function MusicPlayer(){
  };
  return <div className="music-player-controls"><audio ref={audioRef} src={`${import.meta.env.BASE_URL}bob-marley-i-shot-the-sheriff.m4a`} autoPlay loop muted playsInline preload="auto"/><button className="sound-toggle" type="button" onClick={toggleMute} aria-label={isMuted?'Unmute music':'Mute music'}>{isMuted?'UNMUTE':'MUTE'} <span aria-hidden="true">{isMuted?'🔇':'🔊'}</span></button></div>;
 }export default function App(){
- const [menuOpen,setMenuOpen]=useState(false); const nav=[['About','#about'],['Journey','#journey'],['Projects','#projects'],['Beyond code','#music'],['Skills','#skills'],['Contact','#contact']];
+ const [menuOpen,setMenuOpen]=useState(false);
+ const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{return 'light';}});
+ useEffect(()=>{document.documentElement.dataset.theme=theme; document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#111b17':'#d8e8dc'); try{localStorage.setItem('theme',theme);}catch{}},[theme]);
+ const nav=[['About','#about'],['Journey','#journey'],['Projects','#projects'],['Beyond code','#music'],['Skills','#skills'],['Contact','#contact']];
  const goTo=id=>{document.querySelector(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false)};
  return <main>
-  <header className="topbar"><a className="brand" href="#home" onClick={e=>{e.preventDefault();goTo('#home')}}><span className="brand-mark">S</span><span>SAMUEL<span className="brand-dot">.</span></span></a><button className="menu-toggle" aria-expanded={menuOpen} aria-controls="site-nav" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button><nav id="site-nav" className={menuOpen?'nav-links open':'nav-links'}>{nav.map(([label,href])=><a key={href} href={href} onClick={e=>{e.preventDefault();goTo(href)}}>{label}</a>)}</nav><a className="top-contact" href="#contact">LET'S TALK <ArrowUpRight size={15}/></a></header>
+  <header className="topbar"><a className="brand" href="#home" onClick={e=>{e.preventDefault();goTo('#home')}}><span className="brand-mark">S</span><span>SAMUEL<span className="brand-dot">.</span></span></a><button className="menu-toggle" aria-expanded={menuOpen} aria-controls="site-nav" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button><nav id="site-nav" className={menuOpen?'nav-links open':'nav-links'}>{nav.map(([label,href])=><a key={href} href={href} onClick={e=>{e.preventDefault();goTo(href)}}>{label}</a>)}</nav><div className="top-actions"><button className="theme-toggle" type="button" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} title={theme==='dark'?'Light mode':'Dark mode'}>{theme==='dark'?<Sun size={16}/>:<Moon size={16}/>}</button><a className="top-contact" href="#contact">LET'S TALK <ArrowUpRight size={15}/></a></div></header>
   <section className="hero" id="home">
    <div className="plaza-art" aria-hidden="true"/>
    <div className="hero-copy">
